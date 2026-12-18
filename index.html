@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UntungRapi — Bento HPP & Profit Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EE',
+            espresso: '#2A1A10',
+            coffee: '#4A3121',
+            mustard: '#EAB308',
+            butter: '#FEF3C7',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #FAF6EE; color: #2A1A10; font-family: system-ui, -apple-system, sans-serif; }
+    .bento-card { border-radius: 1.5rem; border: 1.5px solid #2A1A10; box-shadow: 0 3px 0 #2A1A10; }
+    .bento-soft { border-radius: 1.5rem; border: 1.5px solid #E2D6C3; background: #FFFFFF; }
+    .tab-active { background: #2A1A10; color: #FEF3C7; border-color: #2A1A10; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+  <header class="sticky top-0 z-20 bg-[#FAF6EE]/95 backdrop-blur border-b border-[#E2D6C3]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-mustard border-2 border-espresso flex items-center justify-center font-black text-espresso text-lg shadow-[0_2px_0_#2A1A10]">
+          U
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-espresso leading-tight">UntungRapi</h1>
+          <p class="text-xs text-coffee/80">Bento HPP & Profit Suite untuk UMKM Kuliner</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="exportBackup()" class="px-3 py-1.5 rounded-xl border border-espresso/30 bg-white hover:bg-butter font-semibold">Backup JSON</button>
+        <label class="px-3 py-1.5 rounded-xl border border-espresso/30 bg-white hover:bg-butter font-semibold cursor-pointer">
+          Restore
+          <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+        </label>
+        <button onclick="resetAllData()" class="px-3 py-1.5 rounded-xl border border-red-300 text-red-800 bg-red-50 hover:bg-red-100 font-semibold">Reset</button>
+      </div>
+    </div>
+
+    <nav class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button data-tab="bahan" onclick="switchTab('bahan')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap border border-[#E2D6C3] bg-white">1. Master Bahan</button>
+      <button data-tab="resep" onclick="switchTab('resep')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap border border-[#E2D6C3] bg-white">2. HPP & Resep</button>
+      <button data-tab="harga" onclick="switchTab('harga')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap border border-[#E2D6C3] bg-white">3. Harga, Diskon & Fee</button>
+      <button data-tab="bep" onclick="switchTab('bep')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap border border-[#E2D6C3] bg-white">4. Target BEP</button>
+      <button data-tab="laporan" onclick="switchTab('laporan')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap border border-[#E2D6C3] bg-white">5. Laporan Profit</button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+    <!-- TAB 1: MASTER BAHAN -->
+    <section id="panel-bahan" class="tab-panel space-y-4">
+      <div class="bento-card bg-mustard p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-extrabold text-base text-espresso">Tambah Bahan Baku</h2>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-espresso text-butter">Master Data</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="bahan-nama" type="text" placeholder="Nama bahan (misal: Tepung)" class="bg-white border-2 border-espresso/20 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-espresso" />
+          <input id="bahan-harga" type="number" placeholder="Harga beli (Rp)" class="bg-white border-2 border-espresso/20 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-espresso" />
+          <input id="bahan-isi" type="number" placeholder="Isi kemasan (gram/ml/pcs)" class="bg-white border-2 border-espresso/20 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-espresso" />
+          <button onclick="addBahan()" class="bg-espresso text-butter rounded-xl px-4 py-2.5 text-sm font-bold hover:bg-coffee transition">+ Simpan Bahan</button>
+        </div>
+      </div>
+
+      <div class="bento-soft p-5 overflow-x-auto">
+        <h2 class="font-bold text-base mb-3 text-espresso">Daftar Master Bahan</h2>
+        <table class="w-full text-sm text-left">
+          <thead class="text-coffee/70 border-b border-[#E2D6C3]">
+            <tr>
+              <th class="py-2 pr-3">Bahan</th>
+              <th class="py-2 pr-3">Harga Beli</th>
+              <th class="py-2 pr-3">Isi</th>
+              <th class="py-2 pr-3">Harga / Satuan</th>
+              <th class="py-2 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-bahan" class="divide-y divide-[#F0E8DA]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: HPP & RESEP (BENTO GRID) -->
+    <section id="panel-resep" class="tab-panel hidden space-y-4">
+      <div class="bento-soft p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-coffee/70">Resep:</span>
+          <select id="select-resep" onchange="selectResep(this.value)" class="border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]"></select>
+          <button onclick="addResep()" class="bg-mustard text-espresso border-2 border-espresso px-3.5 py-2 rounded-xl text-sm font-bold hover:brightness-95">+ Resep Baru</button>
+          <button onclick="deleteResep()" class="border border-red-300 text-red-800 bg-red-50 px-3 py-2 rounded-xl text-sm font-semibold">Hapus</button>
+        </div>
+        <div class="flex items-center gap-2 text-sm bg-butter px-3 py-1.5 rounded-xl border border-mustard">
+          <span class="font-semibold text-coffee">Skala Batch:</span>
+          <input id="resep-scale" type="number" min="0.1" step="0.5" value="1" oninput="renderResep()" class="w-16 bg-white border border-espresso/20 rounded-lg px-2 py-1 text-sm font-bold text-center" />
+          <span class="font-bold">x</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Bento Kiri: Form & Komposisi -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bento-soft p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-coffee/70">Nama Produk</label>
+                <input id="resep-nama" type="text" oninput="updateResepMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-coffee/70">Porsi Jadi / Batch</label>
+                <input id="resep-yield" type="number" min="1" oninput="updateResepMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-coffee/70">Kemasan / Pcs (Rp)</label>
+                <input id="resep-kemasan" type="number" min="0" oninput="updateResepMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-coffee/70">Overhead Gas/Listrik/Tenaga / Batch (Rp)</label>
+                <input id="resep-overhead" type="number" min="0" oninput="updateResepMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-coffee/70">Cadangan Susut / Gagal (%)</label>
+                <input id="resep-susut" type="number" min="0" max="80" oninput="updateResepMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-soft p-5 space-y-3">
+            <h3 class="font-bold text-sm text-espresso">Komposisi Bahan Resep</h3>
+            <div class="flex flex-wrap gap-2">
+              <select id="item-bahan-select" class="border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-medium bg-[#FAF6EE] flex-1 min-w-[180px]"></select>
+              <input id="item-qty" type="number" min="1" placeholder="Takaran" class="border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold w-28 bg-[#FAF6EE]" />
+              <button onclick="addResepItem()" class="bg-espresso text-butter px-4 py-2 rounded-xl text-sm font-bold hover:bg-coffee">+ Tambah</button>
+            </div>
+            <div id="list-resep-items" class="divide-y divide-[#F0E8DA] text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Bento Kanan: HPP Highlight -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bento-card bg-espresso text-cream p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-mustard font-bold">HPP Bersih / Pcs</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-mustard text-espresso">Modal Asli</span>
+            </div>
+            <div id="out-hpp" class="text-4xl font-black tracking-tight text-butter">Rp 0</div>
+            <div class="text-xs text-cream/85 space-y-2 border-t border-cream/20 pt-4">
+              <div class="flex justify-between"><span>Bahan (terskala)</span><span id="out-bahan" class="font-semibold">Rp 0</span></div>
+              <div class="flex justify-between"><span>Cadangan susut</span><span id="out-susut" class="font-semibold">Rp 0</span></div>
+              <div class="flex justify-between"><span>Overhead (terskala)</span><span id="out-overhead" class="font-semibold">Rp 0</span></div>
+              <div class="flex justify-between"><span>Kemasan / pcs</span><span id="out-kemasan" class="font-semibold">Rp 0</span></div>
+            </div>
+          </div>
+
+          <div class="bento-card bg-mustard p-5 text-espresso">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-80">Tip Anti-Boncos</div>
+            <p class="text-sm font-semibold mt-1">Pastikan biaya kemasan dan susut masak selalu terisi sebelum menentukan harga promo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HARGA, DISKON & MARKETPLACE -->
+    <section id="panel-harga" class="tab-panel hidden space-y-4">
+      <div class="bento-soft p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Produk</label>
+          <select id="harga-resep-select" onchange="selectResep(this.value)" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]"></select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Target Margin Ecer (%)</label>
+          <input id="harga-margin" type="number" min="0" max="90" oninput="updateHargaMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Diskon Promo (%)</label>
+          <input id="harga-diskon" type="number" min="0" max="90" oninput="updateHargaMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Fee Marketplace / Ojol (%)</label>
+          <input id="harga-fee" type="number" min="0" max="60" oninput="updateHargaMeta()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+        </div>
+      </div>
+
+      <div id="harga-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: TARGET BEP -->
+    <section id="panel-bep" class="tab-panel hidden space-y-4">
+      <div class="bento-soft p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Biaya Tetap / Bulan (Rp)</label>
+          <input id="bep-fixed" type="number" min="0" oninput="renderBEP()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Target Untung Bersih / Bulan (Rp)</label>
+          <input id="bep-profit" type="number" min="0" oninput="renderBEP()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Hari Jualan / Bulan</label>
+          <input id="bep-days" type="number" min="1" max="31" oninput="renderBEP()" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-coffee/70">Produk Acuan</label>
+          <select id="bep-resep-select" onchange="selectResep(this.value)" class="w-full mt-1 border-2 border-[#E2D6C3] rounded-xl px-3 py-2 text-sm font-semibold bg-[#FAF6EE]"></select>
+        </div>
+      </div>
+      <div id="bep-result" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 5: LAPORAN PROFIT -->
+    <section id="panel-laporan" class="tab-panel hidden space-y-4">
+      <div class="bento-soft p-5 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-extrabold text-base text-espresso">Laporan Produk Paling Menguntungkan</h2>
+            <p class="text-xs text-coffee/70">Ubah estimasi terjual/hari untuk melihat ranking profit bulanan.</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-butter text-espresso border border-mustard">Ranking Profit</span>
+        </div>
+        <table class="w-full text-sm text-left">
+          <thead class="text-coffee/70 border-b border-[#E2D6C3]">
+            <tr>
+              <th class="py-2 pr-3">Rank</th>
+              <th class="py-2 pr-3">Produk</th>
+              <th class="py-2 pr-3">HPP</th>
+              <th class="py-2 pr-3">Harga Ecer</th>
+              <th class="py-2 pr-3">Untung / Pcs</th>
+              <th class="py-2 pr-3">Est. / Hari</th>
+              <th class="py-2 text-right">Est. Profit / Bln</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-laporan" class="divide-y divide-[#F0E8DA]"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'untrung_rapi_bento_v1';
+    const seedData = () => ({
+      activeTab: 'resep',
+      activeResepId: 'r1',
+      bep: { fixedCost: 1500000, targetProfit: 3000000, days: 26 },
+      bahan: [
+        { id: 'b1', nama: 'Pisang Kepok', harga: 25000, isi: 1000 },
+        { id: 'b2', nama: 'Kopi Bubuk', harga: 80000, isi: 500 },
+        { id: 'b3', nama: 'Susu UHT', harga: 19000, isi: 1000 },
+        { id: 'b4', nama: 'Gula Aren', harga: 32000, isi: 1000 },
+        { id: 'b5', nama: 'Dada Ayam', harga: 45000, isi: 1000 }
+      ],
+      resep: [
+        {
+          id: 'r1', nama: 'Banana Crispy Sale', yieldQty: 20, kemasan: 600, overhead: 15000, susutPct: 5,
+          marginPct: 40, diskonPct: 10, feePct: 20, estDaily: 18,
+          items: [{ bahanId: 'b1', qty: 1000 }]
+        },
+        {
+          id: 'r2', nama: 'Es Kopi Susu Gula Aren', yieldQty: 10, kemasan: 1200, overhead: 10000, susutPct: 5,
+          marginPct: 45, diskonPct: 0, feePct: 20, estDaily: 25,
+          items: [{ bahanId: 'b2', qty: 150 }, { bahanId: 'b3', qty: 1500 }, { bahanId: 'b4', qty: 300 }]
+        },
+        {
+          id: 'r3', nama: 'Rice Bowl Ayam Teriyaki', yieldQty: 10, kemasan: 1800, overhead: 20000, susutPct: 5,
+          marginPct: 35, diskonPct: 15, feePct: 25, estDaily: 15,
+          items: [{ bahanId: 'b5', qty: 1200 }]
+        }
+      ]
+    });
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return seedData();
+        return { ...seedData(), ...JSON.parse(raw) };
+      } catch { return seedData(); }
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    const rupiah = (n) => 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+
+    function calcResep(r, scale = 1) {
+      const bahanCost = (r.items || []).reduce((sum, it) => {
+        const b = state.bahan.find(x => x.id === it.bahanId);
+        if (!b || !b.isi) return sum;
+        return sum + (b.harga / b.isi) * (Number(it.qty) || 0) * scale;
+      }, 0);
+      const susutCost = bahanCost * ((Number(r.susutPct) || 0) / 100);
+      const overheadCost = (Number(r.overhead) || 0) * scale;
+      const yieldTotal = Math.max(1, (Number(r.yieldQty) || 1) * scale);
+      const kemasanTotal = (Number(r.kemasan) || 0) * yieldTotal;
+      const totalCost = bahanCost + susutCost + overheadCost + kemasanTotal;
+      const hpp = totalCost / yieldTotal;
+
+      const margin = Math.min(0.9, Math.max(0, (Number(r.marginPct) || 0) / 100));
+      const hargaEcer = margin < 1 ? hpp / (1 - margin) : hpp * 1.5;
+      const hargaDiskon = hargaEcer * (1 - (Number(r.diskonPct) || 0) / 100);
+      const untungDiskon = hargaDiskon - hpp;
+
+      const fee = Math.min(0.6, Math.max(0, (Number(r.feePct) || 0) / 100));
+      const hargaOnlineAman = (hpp + (hargaEcer - hpp)) / Math.max(0.1, (1 - fee));
+      const terimaOnline = hargaOnlineAman * (1 - fee);
+      const untungOnline = terimaOnline - hpp;
+
+      return { bahanCost, susutCost, overheadCost, kemasanTotal, hpp, hargaEcer, hargaDiskon, untungDiskon, hargaOnlineAman, untungOnline };
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('tab-active', b.dataset.tab === tab));
+      renderAll();
+    }
+
+    function selectResep(id) {
+      state.activeResepId = id;
+      saveState();
+      renderAll();
+    }
+
+    function addBahan() {
+      const nama = document.getElementById('bahan-nama').value.trim();
+      const harga = Number(document.getElementById('bahan-harga').value);
+      const isi = Number(document.getElementById('bahan-isi').value);
+      if (!nama || harga <= 0 || isi <= 0) return alert('Lengkapi nama, harga, dan isi kemasan.');
+      state.bahan.push({ id: 'b_' + Date.now(), nama, harga, isi });
+      document.getElementById('bahan-nama').value = '';
+      document.getElementById('bahan-harga').value = '';
+      document.getElementById('bahan-isi').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function deleteBahan(id) {
+      state.bahan = state.bahan.filter(b => b.id !== id);
+      state.resep.forEach(r => { r.items = r.items.filter(it => it.bahanId !== id); });
+      saveState();
+      renderAll();
+    }
+
+    function addResep() {
+      const id = 'r_' + Date.now();
+      state.resep.push({ id, nama: 'Produk Baru', yieldQty: 10, kemasan: 1000, overhead: 10000, susutPct: 5, marginPct: 40, diskonPct: 0, feePct: 20, estDaily: 10, items: [] });
+      state.activeResepId = id;
+      saveState();
+      renderAll();
+    }
+
+    function deleteResep() {
+      if (state.resep.length <= 1) return alert('Minimal sisakan 1 resep.');
+      state.resep = state.resep.filter(r => r.id !== state.activeResepId);
+      state.activeResepId = state.resep[0].id;
+      saveState();
+      renderAll();
+    }
+
+    function updateResepMeta() {
+      const r = state.resep.find(x => x.id === state.activeResepId);
+      if (!r) return;
+      r.nama = document.getElementById('resep-nama').value;
+      r.yieldQty = Number(document.getElementById('resep-yield').value) || 1;
+      r.kemasan = Number(document.getElementById('resep-kemasan').value) || 0;
+      r.overhead = Number(document.getElementById('resep-overhead').value) || 0;
+      r.susutPct = Number(document.getElementById('resep-susut').value) || 0;
+      saveState();
+      renderResepSummaryOnly();
+    }
+
+    function addResepItem() {
+      const r = state.resep.find(x => x.id === state.activeResepId);
+      const bahanId = document.getElementById('item-bahan-select').value;
+      const qty = Number(document.getElementById('item-qty').value);
+      if (!r || !bahanId || qty <= 0) return;
+      r.items.push({ bahanId, qty });
+      document.getElementById('item-qty').value = '';
+      saveState();
+      renderResep();
+    }
+
+    function removeResepItem(idx) {
+      const r = state.resep.find(x => x.id === state.activeResepId);
+      if (!r) return;
+      r.items.splice(idx, 1);
+      saveState();
+      renderResep();
+    }
+
+    function updateHargaMeta() {
+      const r = state.resep.find(x => x.id === state.activeResepId);
+      if (!r) return;
+      r.marginPct = Number(document.getElementById('harga-margin').value) || 0;
+      r.diskonPct = Number(document.getElementById('harga-diskon').value) || 0;
+      r.feePct = Number(document.getElementById('harga-fee').value) || 0;
+      saveState();
+      renderHarga();
+    }
+
+    function renderBahan() {
+      const tb = document.getElementById('tabel-bahan');
+      tb.innerHTML = state.bahan.map(b => `
+        <tr>
+          <td class="py-2.5 pr-3 font-semibold">${b.nama}</td>
+          <td class="py-2.5 pr-3">${rupiah(b.harga)}</td>
+          <td class="py-2.5 pr-3">${b.isi}</td>
+          <td class="py-2.5 pr-3 font-medium">${rupiah(b.harga / b.isi)}</td>
+          <td class="py-2.5 text-right"><button onclick="deleteBahan('${b.id}')" class="text-red-700 font-semibold text-xs">Hapus</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function syncSelectors() {
+      const opts = state.resep.map(r => `<option value="${r.id}" ${r.id === state.activeResepId ? 'selected' : ''}>${r.nama}</option>`).join('');
+      ['select-resep', 'harga-resep-select', 'bep-resep-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = opts;
+      });
+      const bOpts = state.bahan.map(b => `<option value="${b.id}">${b.nama} (${rupiah(b.harga / b.isi)}/sat)</option>`).join('');
+      document.getElementById('item-bahan-select').innerHTML = bOpts;
+    }
+
+    function renderResepSummaryOnly() {
+      const r = state.resep.find(x => x.id === state.activeResepId) || state.resep[0];
+      const scale = Number(document.getElementById('resep-scale').value) || 1;
+      const c = calcResep(r, scale);
+      document.getElementById('out-hpp').textContent = rupiah(c.hpp);
+      document.getElementById('out-bahan').textContent = rupiah(c.bahanCost);
+      document.getElementById('out-susut').textContent = rupiah(c.susutCost);
+      document.getElementById('out-overhead').textContent = rupiah(c.overheadCost);
+      document.getElementById('out-kemasan').textContent = rupiah(r.kemasan);
+    }
+
+    function renderResep() {
+      const r = state.resep.find(x => x.id === state.activeResepId) || state.resep[0];
+      document.getElementById('resep-nama').value = r.nama;
+      document.getElementById('resep-yield').value = r.yieldQty;
+      document.getElementById('resep-kemasan').value = r.kemasan;
+      document.getElementById('resep-overhead').value = r.overhead;
+      document.getElementById('resep-susut').value = r.susutPct;
+      const scale = Number(document.getElementById('resep-scale').value) || 1;
+
+      document.getElementById('list-resep-items').innerHTML = (r.items || []).map((it, idx) => {
+        const b = state.bahan.find(x => x.id === it.bahanId);
+        const subtotal = b ? (b.harga / b.isi) * it.qty * scale : 0;
+        return `<div class="py-2.5 flex items-center justify-between">
+          <span>${b ? b.nama : 'Bahan dihapus'} — <b>${(it.qty * scale).toLocaleString('id-ID')}</b></span>
+          <div class="flex items-center gap-3">
+            <span class="font-semibold">${rupiah(subtotal)}</span>
+            <button onclick="removeResepItem(${idx})" class="text-red-700 font-semibold text-xs">Hapus</button>
+          </div>
+        </div>`;
+      }).join('') || '<p class="py-3 text-coffee/50">Belum ada bahan di resep ini.</p>';
+      renderResepSummaryOnly();
+    }
+
+    function renderHarga() {
+      const r = state.resep.find(x => x.id === state.activeResepId) || state.resep[0];
+      document.getElementById('harga-margin').value = r.marginPct;
+      document.getElementById('harga-diskon').value = r.diskonPct;
+      document.getElementById('harga-fee').value = r.feePct;
+      const c = calcResep(r, 1);
+      const untungEcer = c.hargaEcer - c.hpp;
+      const boncosDiskon = c.untungDiskon < 0;
+
+      document.getElementById('harga-cards').innerHTML = `
+        <div class="bento-card bg-white p-5 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-coffee/60">Harga Ecer Rekomendasi</div>
+          <div class="text-3xl font-black text-espresso">${rupiah(c.hargaEcer)}</div>
+          <div class="text-xs font-bold text-emerald-700">Untung bersih: ${rupiah(untungEcer)} / pcs</div>
+        </div>
+        <div class="bento-card ${boncosDiskon ? 'bg-red-50 border-red-800' : 'bg-mustard'} p-5 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider ${boncosDiskon ? 'text-red-800' : 'text-espresso/80'}">Simulasi Diskon (${r.diskonPct}%)</div>
+          <div class="text-3xl font-black ${boncosDiskon ? 'text-red-900' : 'text-espresso'}">${rupiah(c.hargaDiskon)}</div>
+          <div class="text-xs font-bold ${boncosDiskon ? 'text-red-800' : 'text-espresso'}">
+            ${boncosDiskon ? 'BONCOS! Rugi ' + rupiah(Math.abs(c.untungDiskon)) + '/pcs' : 'Sisa untung: ' + rupiah(c.untungDiskon) + '/pcs'}
+          </div>
+        </div>
+        <div class="bento-card bg-espresso text-cream p-5 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-mustard">Harga Online / Ojol (Fee ${r.feePct}%)</div>
+          <div class="text-3xl font-black text-butter">${rupiah(c.hargaOnlineAman)}</div>
+          <div class="text-xs text-cream/80">Est. untung bersih: ${rupiah(c.untungOnline)} / pcs</div>
+        </div>
+      `;
+    }
+
+    function renderBEP() {
+      state.bep.fixedCost = Number(document.getElementById('bep-fixed').value) || 0;
+      state.bep.targetProfit = Number(document.getElementById('bep-profit').value) || 0;
+      state.bep.days = Math.max(1, Number(document.getElementById('bep-days').value) || 26);
+      saveState();
+
+      const r = state.resep.find(x => x.id === state.activeResepId) || state.resep[0];
+      const c = calcResep(r, 1);
+      const unitProfit = Math.max(1, c.hargaEcer - c.hpp);
+      const totalNeeded = state.bep.fixedCost + state.bep.targetProfit;
+      const pcsPerMonth = Math.ceil(totalNeeded / unitProfit);
+      const pcsPerDay = Math.ceil(pcsPerMonth / state.bep.days);
+
+      document.getElementById('bep-result').innerHTML = `
+        <div class="bento-card bg-white p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-coffee/60">Total Kebutuhan / Bulan</div>
+          <div class="text-3xl font-black text-espresso mt-1">${rupiah(totalNeeded)}</div>
+        </div>
+        <div class="bento-card bg-mustard p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-espresso/80">Target Terjual / Bulan</div>
+          <div class="text-3xl font-black text-espresso mt-1">${pcsPerMonth.toLocaleString('id-ID')} pcs</div>
+        </div>
+        <div class="bento-card bg-espresso text-cream p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-mustard">Wajib Terjual / Hari</div>
+          <div class="text-3xl font-black text-butter mt-1">${pcsPerDay.toLocaleString('id-ID')} pcs</div>
+        </div>
+      `;
+    }
+
+    function renderLaporan() {
+      const days = state.bep.days || 26;
+      const rows = state.resep.map(r => {
+        const c = calcResep(r, 1);
+        const untung = c.hargaEcer - c.hpp;
+        const estMonth = untung * (Number(r.estDaily) || 0) * days;
+        return { r, c, untung, estMonth };
+      }).sort((a, b) => b.estMonth - a.estMonth);
+
+      document.getElementById('tabel-laporan').innerHTML = rows.map((row, i) => `
+        <tr>
+          <td class="py-2.5 pr-3 font-black text-espresso">#${i + 1}</td>
+          <td class="py-2.5 pr-3 font-semibold">${row.r.nama}</td>
+          <td class="py-2.5 pr-3">${rupiah(row.c.hpp)}</td>
+          <td class="py-2.5 pr-3">${rupiah(row.c.hargaEcer)}</td>
+          <td class="py-2.5 pr-3 text-emerald-700 font-bold">${rupiah(row.untung)}</td>
+          <td class="py-2.5 pr-3">
+            <input type="number" min="0" value="${row.r.estDaily || 0}" onchange="updateEstDaily('${row.r.id}', this.value)" class="w-20 border-2 border-[#E2D6C3] rounded-lg px-2 py-1 text-sm font-semibold bg-[#FAF6EE]" />
+          </td>
+          <td class="py-2.5 text-right font-extrabold text-espresso">${rupiah(row.estMonth)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateEstDaily(id, val) {
+      const r = state.resep.find(x => x.id === id);
+      if (!r) return;
+      r.estDaily = Number(val) || 0;
+      saveState();
+      renderLaporan();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'untrung-rapi-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...seedData(), ...JSON.parse(reader.result) };
+          saveState();
+          renderAll();
+          alert('Backup berhasil di-restore.');
+        } catch { alert('File JSON tidak valid.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('Reset semua data ke contoh awal?')) return;
+      state = seedData();
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('bep-fixed').value = state.bep.fixedCost;
+      document.getElementById('bep-profit').value = state.bep.targetProfit;
+      document.getElementById('bep-days').value = state.bep.days;
+      renderBahan();
+      syncSelectors();
+      renderResep();
+      renderHarga();
+      renderBEP();
+      renderLaporan();
+    }
+
+    switchTab(state.activeTab || 'resep');
+  </script>
+</body>
+</html>
