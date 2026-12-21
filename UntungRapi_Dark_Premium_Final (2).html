@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UntungRapi — Asisten Keuangan UMKM</title>
+<style>
+:root{--bg:#f3f1e9;--surface:#fffef9;--ink:#202b25;--muted:#778078;--line:#e2e4da;--forest:#172b24;--forest2:#213b30;--sage:#a9b99d;--sage-soft:#e8eee4;--gold:#c59b58;--danger:#a84c43;--softred:#f8ece9;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.12px}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1440px;margin:0 auto;padding:24px 28px 36px;display:grid;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto auto;column-gap:28px;align-items:start}.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 2px 24px;border-bottom:1px solid #dfe2d8;margin-bottom:22px}.brand{font-size:27px;font-weight:850;letter-spacing:-1.5px;color:var(--forest)}.brand span{color:#81977e}.sub{color:var(--muted);font-size:12px;letter-spacing:.1px;margin-top:2px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px;transition:background .18s,border-color .18s,transform .18s}.btn:active{transform:translateY(1px)}.primary{background:var(--forest);color:#fff}.primary:hover{background:#294738}.soft{background:var(--sage-soft);color:#294536}.soft:hover{background:#dce6d7}.plain{background:transparent;border-color:#d9ded4;color:#39463d}.plain:hover{background:#fff;border-color:#aab7a7}.danger{background:var(--softred);color:var(--danger)}.nav{grid-column:1;grid-row:2;position:sticky;top:18px;display:flex;flex-direction:column;gap:5px;padding:12px;background:var(--forest);border:1px solid #294438;border-radius:17px;margin:0;overflow:visible;box-shadow:0 12px 28px #1a30251c}.nav:before{content:"WORKSPACE";display:block;color:#9aafa0;font-size:9px;font-weight:800;letter-spacing:1.5px;padding:7px 11px 10px}.tab{white-space:nowrap;text-align:left;border:0;background:transparent;color:#c2cec4;padding:12px 13px;border-radius:9px;font-size:12px;font-weight:650;transition:.18s}.tab:hover{background:#ffffff12;color:#fff}.tab.active{background:#e8eee4;color:#20372b;box-shadow:0 2px 8px #0002}.section{grid-column:2;grid-row:2;display:none;min-width:0}.section.active{display:block}.section:before{display:block;color:#879187;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin:2px 0 12px}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px;margin-bottom:14px;min-width:0;box-shadow:0 5px 18px #27372b08}.panel h2{font-size:16px;margin:0 0 15px;letter-spacing:-.45px;color:#26352c}.panel h3{font-size:13px;margin:0 0 10px;letter-spacing:-.15px}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}.metric{font-size:26px;font-weight:790;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--forest)}.kpi{padding:18px 19px 19px;position:relative;overflow:hidden;border:1px solid #e0e4d9}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sage)}.kpi .metric{margin-top:8px;font-size:28px}.kpi:nth-child(1){background:var(--forest);border-color:var(--forest)}.kpi:nth-child(1) .small,.kpi:nth-child(1) .metric{color:#f4f4e9}.kpi:nth-child(1):before{background:var(--gold)}.kpi:nth-child(2) .metric{color:#506c54}.kpi:nth-child(3) .metric{color:#9a753e}.kpi:nth-child(4) .metric{color:#344f42}.field{width:100%;border:1px solid #dfe3d9;background:#fffefa;border-radius:9px;padding:11px 12px;margin-top:6px;color:var(--ink);outline:none;transition:.16s}.field:focus{border-color:#829b80;box-shadow:0 0 0 3px #78947720}label{display:block;font-size:11px;font-weight:700;color:#59665e}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}th{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:#778278;background:#f0f1e9}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7f8f1}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:4px 9px;border-radius:5px;background:var(--sage-soft);color:#38523e;font-size:10px;font-weight:800}.tag.warn{background:#f6efdf;color:#876328}.tag.bad{background:var(--softred);color:var(--danger)}.recipe-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px}.recipe-choice{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;margin:7px 0}.recipe-choice.active{border-color:#9aac96;background:var(--sage-soft);color:#294536}.recipe-choice b{display:block}.darkbox{background:var(--forest);color:#f8f7ef;border-radius:14px;padding:20px}.darkbox .metric{color:#e5eddf}.hidden{display:none!important}.toast{position:fixed;right:16px;bottom:16px;background:var(--forest);color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px #0002;z-index:20;max-width:90vw}.note{background:#e9eee5;border:1px solid #dce5d8;border-radius:11px;padding:13px;color:#526354;font-size:11px}.empty{padding:22px;text-align:center;color:var(--muted)}.actions button{margin-right:4px}
+#home .panel:first-of-type{border-top:3px solid var(--sage)}#home .panel:nth-of-type(2){background:#fbfaf5}#home .panel:nth-of-type(2) h2{font-size:15px}#home .panel:nth-of-type(3){background:transparent;border-style:dashed;box-shadow:none}.section .panel:first-child h2{font-size:18px}.top-actions .btn{padding:10px 13px}
+@media(max-width:900px){.wrap{padding:18px;grid-template-columns:190px minmax(0,1fr);column-gap:18px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.wrap{display:block;padding:12px}.top{align-items:flex-start;flex-direction:column;padding:8px 2px 16px;margin-bottom:12px}.top-actions{width:100%}.top-actions .btn{flex:1}.nav{position:sticky;top:0;z-index:10;display:flex;flex-direction:row;overflow:auto;padding:6px;margin-bottom:15px;border-radius:11px}.nav:before{display:none}.tab{padding:10px 12px}.section{display:none}.section.active{display:block}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.recipe-layout{grid-template-columns:1fr}.recipe-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.recipe-choice{margin:0}.metric{font-size:21px}.panel{padding:16px}}
+@media(max-width:420px){.formgrid,.g3{grid-template-columns:1fr}.g4{gap:9px}.kpi{padding:14px}.kpi .metric{font-size:22px}}
+@media print{body{background:white}.wrap{display:block;max-width:none;padding:0}.top-actions,.nav,.no-print,button{display:none!important}.section{display:none!important}#laporan{display:block!important}.panel{border:0;padding:8px;margin:0 0 10px;box-shadow:none}table{min-width:0}th,td{font-size:10px}}
+</style>
+
+<style>
+:root{
+ --bg:#080d12;--surface:#111923;--ink:#f4f7fb;--muted:#9ba9b8;--line:#263342;
+ --forest:#0b121a;--forest2:#142333;--sage:#63e6be;--sage-soft:#15372f;
+ --gold:#f7b955;--danger:#ff727e;--softred:#3c2029;--radius:18px;
+}
+body{background:radial-gradient(ellipse at 76% 0%,#142a3b 0%,transparent 34%),radial-gradient(ellipse at 10% 75%,#102b28 0%,transparent 35%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.2px}
+.wrap{max-width:1500px;padding:26px 30px 42px;grid-template-columns:236px minmax(0,1fr);column-gap:26px}
+.top{border:0;margin-bottom:20px;padding:5px 0 20px}
+.brand{color:#f6f8fc;font-size:30px;letter-spacing:-1.8px}.brand span{color:#63e6be}
+.sub{color:#8fa0b2;font-size:12px}
+.top-actions .btn{border-radius:11px;padding:11px 15px}
+.btn{font-size:12px;border-radius:10px}
+.primary{background:#63e6be;color:#07130f}.soft{background:#173d34;color:#9af2d5;border:1px solid #245b4c}
+.plain{background:#121d28;border-color:#2a3a4b;color:#d6e0ea}.danger{background:#3c2029;color:#ff9ca5}
+.nav{background:linear-gradient(165deg,#172636,#101a25 72%);border:1px solid #2a3b4d;border-radius:20px;padding:14px;box-shadow:0 18px 45px #0007}
+.nav:before{color:#6f879c;letter-spacing:2px;padding:8px 12px 13px}
+.tab{color:#a9b8c7;border-radius:11px;padding:13px 14px;font-size:12px}
+.tab:hover{background:#ffffff0d;color:white}.tab.active{background:linear-gradient(100deg,#174c40,#1c3b38);color:#a6f6d9;box-shadow:inset 3px 0 #63e6be,0 7px 18px #0003}
+.section:before{color:#6c8296;letter-spacing:2px}
+.panel{background:linear-gradient(145deg,#151f2b,#101821);border:1px solid #263646;border-radius:18px;padding:22px;box-shadow:0 14px 35px #0003}
+.panel h2{color:#f0f5fa;font-size:17px;letter-spacing:-.5px}.panel h3{color:#e6edf5}
+.muted,.small{color:#94a5b5}.metric{color:#fff;font-size:30px;font-weight:820;letter-spacing:-1.15px;text-shadow:0 2px 18px #ffffff12}
+.kpi{min-height:132px;padding:19px 20px;background:linear-gradient(145deg,#182536,#111a25);border-color:#2c3c4e}
+.kpi:before{width:3px;background:#63e6be}
+.kpi .small{color:#a4b4c4;font-size:11px}.kpi .metric{font-size:29px;margin-top:12px;color:#fff}
+.kpi:nth-child(1){background:radial-gradient(circle at 100% 0%,#235d50 0%,transparent 58%),linear-gradient(145deg,#173b35,#10231f);border-color:#286354}
+.kpi:nth-child(1) .small,.kpi:nth-child(1) .metric{color:#f5fffb}.kpi:nth-child(1):before{background:#8cf0cb}
+.kpi:nth-child(2){background:radial-gradient(circle at 100% 0%,#254b72 0%,transparent 58%),linear-gradient(145deg,#182a3e,#111b29);border-color:#2d4d6d}
+.kpi:nth-child(2) .metric{color:#fff}
+.kpi:nth-child(3){background:radial-gradient(circle at 100% 0%,#59402b 0%,transparent 60%),linear-gradient(145deg,#292319,#171a20);border-color:#51402d}
+.kpi:nth-child(3) .metric{color:#fff}
+.kpi:nth-child(4){background:radial-gradient(circle at 100% 0%,#49305d 0%,transparent 60%),linear-gradient(145deg,#261e32,#171923);border-color:#4b3760}
+.kpi:nth-child(4) .metric{color:#fff}
+.field{background:#0c141d;border:1px solid #304253;color:#f4f7fb;border-radius:10px}
+.field:focus{border-color:#63e6be;box-shadow:0 0 0 3px #63e6be20}
+label{color:#b8c5d1}
+.tablewrap{border-color:#2b3a49;border-radius:13px}
+table{min-width:620px}th,td{border-color:#263544;color:#dbe4ed}th{background:#192634;color:#8fa3b7}tbody tr:hover{background:#ffffff08}
+.tag{background:#173d34;color:#a3f2d4}.tag.warn{background:#44351e;color:#ffd58a}.tag.bad{background:#43232b;color:#ff9ca5}
+.recipe-choice{background:#111b26;border-color:#2a3a4b;color:#e8eff6}.recipe-choice.active{background:#15392f;border-color:#3a826e;color:#b2f6db}
+.darkbox{background:radial-gradient(circle at 100% 0%,#275b51,transparent 60%),linear-gradient(140deg,#173b35,#101d20);border:1px solid #2e6658}
+.darkbox .metric{color:#fff}
+.note{background:#142b2a;border-color:#245448;color:#a9d9c8}
+.empty{color:#91a3b4}
+#home .panel:first-of-type{border-top:1px solid #2c6657}
+#home .panel:nth-of-type(2){background:linear-gradient(135deg,#182432,#111923)}
+#home .panel:nth-of-type(3){background:#101a23;border:1px solid #263646;box-shadow:0 14px 35px #0003}
+#home .panel:nth-of-type(2) h2{font-size:16px}
+#home .kpi:nth-child(3){background:radial-gradient(circle at 100% 0%,#59402b 0%,transparent 60%),linear-gradient(145deg,#292319,#171a20);border:1px solid #51402d}
+#home .kpi:nth-child(3):before{background:#f7b955}
+#home .kpi:nth-child(3) .metric{color:#fff}
+#home .kpi:nth-child(4){background:radial-gradient(circle at 100% 0%,#49305d 0%,transparent 60%),linear-gradient(145deg,#261e32,#171923);border:1px solid #4b3760}
+#home .kpi:nth-child(4):before{background:#c99bff}
+#home .kpi:nth-child(4) .metric{color:#fff}
+.toast{background:#e6fff5;color:#0b2119}
+@media(max-width:900px){.wrap{padding:18px;grid-template-columns:190px minmax(0,1fr);column-gap:18px}}
+@media(max-width:680px){
+ .wrap{display:block;padding:12px}.top{align-items:flex-start;flex-direction:column}
+ .nav{background:#142231;border-color:#2a3b4d}.tab.active{background:#174c40}
+ .panel{padding:16px}.metric{font-size:23px}.kpi .metric{font-size:24px}
+}
+@media(max-width:420px){.kpi{padding:14px}.kpi .metric{font-size:22px}}
+@media print{body{background:white;color:#111}.panel{background:white;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">Untung<span>Rapi</span></div><div class="sub">Asisten HPP dan keuangan usaha kecil</div></div><div class="top-actions"><button class="btn soft" onclick="exportCSV()">Export laporan CSV</button><button class="btn plain" onclick="backup()">Backup data</button><button class="btn plain" onclick="$('restoreFile').click()">Restore data</button><input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreData(event)"></div></header>
+<nav class="nav" id="nav">
+<button class="tab active" data-tab="home">Ringkasan</button><button class="tab" data-tab="profil">Profil Usaha</button><button class="tab" data-tab="bahan">Master Bahan</button><button class="tab" data-tab="resep">Resep & HPP</button><button class="tab" data-tab="harga">Simulasi Harga</button><button class="tab" data-tab="bep">BEP</button><button class="tab" data-tab="laporan">Laporan</button>
+</nav>
+<section id="home" class="section active">
+<div class="grid g4">
+<div class="panel kpi"><div class="small">Bahan terdaftar</div><div id="kBahan" class="metric">0</div></div>
+<div class="panel kpi"><div class="small">Menu terdaftar</div><div id="kMenu" class="metric">0</div></div>
+<div class="panel kpi"><div class="small">Rata-rata margin normal</div><div id="kMargin" class="metric">0%</div></div>
+<div class="panel kpi"><div class="small">BEP campuran / hari</div><div id="kBep" class="metric">—</div></div>
+</div>
+<div class="panel"><div class="row"><h2>Perlu diperhatikan</h2><span class="small" id="homeProfile"></span></div><div id="alerts" class="muted small">Belum ada menu.</div></div>
+<div class="panel"><h2>Alur penggunaan</h2><div class="grid g3"><div><span class="tag">01</span><h3 style="margin-top:8px">Catat bahan</h3><div class="small">Isi harga beli, isi bersih, dan satuan bahan.</div></div><div><span class="tag">02</span><h3 style="margin-top:8px">Susun resep</h3><div class="small">Masukkan takaran per batch untuk mengetahui HPP per porsi.</div></div><div><span class="tag">03</span><h3 style="margin-top:8px">Uji keuntungan</h3><div class="small">Simulasikan harga, BEP, dan proyeksi laporan usaha.</div></div></div></div>
+<div class="note">Data disimpan di penyimpanan browser pada perangkat ini. Lakukan Backup Data secara berkala. Menghapus data browser dapat menghilangkan data yang belum dicadangkan.</div>
+</section>
+<section id="profil" class="section">
+<div class="panel"><h2>Profil usaha</h2><p class="small">Informasi ini digunakan sebagai identitas pada laporan dan file ekspor.</p>
+<form id="profileForm" class="formgrid">
+<label>Nama usaha<input id="pNama" class="field" maxlength="100" placeholder="Contoh: Dapur Rasa"></label>
+<label>Nama pemilik<input id="pOwner" class="field" maxlength="100" placeholder="Nama pemilik"></label>
+<label>Jenis usaha<input id="pType" class="field" maxlength="80" placeholder="Contoh: Rice bowl"></label>
+<label>Nomor kontak<input id="pContact" class="field" maxlength="40" placeholder="Nomor WhatsApp"></label>
+<label>Alamat usaha<input id="pAddress" class="field" maxlength="180" placeholder="Kota / alamat singkat"></label>
+<label>Catatan<input id="pNote" class="field" maxlength="180" placeholder="Catatan tambahan"></label>
+<div class="stack" style="grid-column:1/-1"><button class="btn primary" type="submit">Simpan profil</button></div>
+</form></div>
+</section>
+<section id="bahan" class="section">
+<div class="panel"><h2 id="bahanTitle">Tambah bahan baku</h2><form id="bahanForm" class="formgrid">
+<input id="bId" type="hidden"><label>Nama bahan<input id="bNama" class="field" required maxlength="80" placeholder="Tepung terigu"></label>
+<label>Kategori<select id="bKategori" class="field"><option>Bahan</option><option>Bumbu</option><option>Kemasan</option><option>Lainnya</option></select></label>
+<label>Harga beli (Rp)<input id="bHarga" class="field" type="number" min="0" step="1" required></label>
+<label>Isi bersih<input id="bIsi" class="field" type="number" min="0.0001" step="any" required></label>
+<label>Satuan<select id="bSatuan" class="field"><option value="gr">gram (gr)</option><option value="ml">mililiter (ml)</option><option value="pcs">pcs</option></select></label>
+<div class="stack" style="align-self:end"><button class="btn primary" type="submit">Simpan bahan</button><button class="btn plain" type="button" onclick="resetBahan()">Batal</button></div>
+</form><p class="small">Contoh: beli 1 kg beras, isi bersih diisi 1.000 gram. Satuan resep harus sama dengan satuan isi bersih.</p></div>
+<div class="panel"><div class="row"><h2>Daftar bahan</h2><input id="bSearch" class="field" style="max-width:220px" placeholder="Cari bahan…" oninput="renderBahan()"></div><div class="tablewrap"><table><thead><tr><th>Nama</th><th>Kategori</th><th class="num">Harga beli</th><th class="num">Isi bersih</th><th class="num">Harga / satuan</th><th>Aksi</th></tr></thead><tbody id="bRows"></tbody></table></div></div>
+</section>
+<section id="resep" class="section"><div class="recipe-layout">
+<div class="panel"><div class="row"><h2>Daftar menu</h2><button class="btn soft" onclick="newRecipe()">+ Menu</button></div><div id="recipeList" class="recipe-list"></div></div>
+<div class="panel"><div class="row"><h2>Editor resep & HPP</h2><button class="btn danger" onclick="deleteRecipe()">Hapus</button></div>
+<div class="formgrid">
+<label>Nama menu<input id="rNama" class="field" maxlength="80"></label><label>Hasil jadi (porsi/batch)<input id="rPorsi" class="field" type="number" min="1" step="1"></label><label>Susut bahan (%)<input id="rSusut" class="field" type="number" min="0" max="50" step=".1"></label>
+<label>Kemasan / porsi (Rp)<input id="rKemasan" class="field" type="number" min="0"></label><label>Operasional variabel / porsi (Rp)<input id="rOps" class="field" type="number" min="0"></label><label>Harga jual normal (Rp)<input id="rHarga" class="field" type="number" min="0"></label>
+<label>Diskon rencana (%)<input id="rDiskon" class="field" type="number" min="0" max="100"></label><label>Fee platform (%)<input id="rFee" class="field" type="number" min="0" max="100" step=".5"></label><label>Target terjual / hari<input id="rQty" class="field" type="number" min="0"></label>
+</div>
+<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:15px"><h3>Komposisi bahan dalam satu batch</h3><div class="grid g3"><select id="rBahan" class="field"></select><input id="rTakaran" class="field" type="number" min=".001" step="any" placeholder="Takaran gr/ml/pcs"><button class="btn primary" onclick="addIngredient()">Tambah bahan</button></div>
+<div class="tablewrap"><table><thead><tr><th>Bahan</th><th class="num">Takaran / batch</th><th class="num">Biaya</th><th>Aksi</th></tr></thead><tbody id="rItems"></tbody></table></div></div>
+<div class="darkbox" style="margin-top:15px"><div class="small" style="color:#d3ded6">HPP per porsi</div><div id="rHpp" class="metric">Rp 0</div><div id="rBreakdown" class="small" style="color:#d3ded6;margin-top:5px"></div></div>
+<button class="btn primary" style="width:100%;margin-top:13px" onclick="saveRecipe()">Simpan perubahan menu</button>
+</div></div></section>
+<section id="harga" class="section"><div class="panel"><h2>Simulasi harga jual</h2><div class="formgrid"><label>Pilih menu<select id="sMenu" class="field" onchange="renderSim()"></select></label><label>Harga jual normal (Rp)<input id="sHarga" class="field" type="number" min="0" oninput="simChanged()"></label><label>Diskon (%)<input id="sDiskon" class="field" type="number" min="0" max="100" oninput="simChanged()"></label><label>Fee platform (%)<input id="sFee" class="field" type="number" min="0" max="100" oninput="simChanged()"></label></div>
+<div class="grid g3" style="margin-top:15px"><div class="panel"><div class="small">Harga normal</div><div id="sNormal" class="metric">Rp 0</div><div id="sP1" class="small"></div></div><div class="panel"><div class="small">Setelah diskon</div><div id="sDisc" class="metric">Rp 0</div><div id="sP2" class="small"></div></div><div class="panel" style="background:var(--accent2)"><div class="small">Pencairan setelah fee</div><div id="sNet" class="metric">Rp 0</div><div id="sP3" class="small"></div></div></div>
+<div class="panel"><div class="row"><div><div class="small">Rekomendasi harga untuk target margin setelah fee</div><div id="sSuggest" class="metric">Rp 0</div></div><label style="max-width:120px">Target margin (%)<input id="sTarget" class="field" type="number" min="1" max="90" value="30" oninput="renderSimOutput()"></label></div><p class="small">Fee diasumsikan dipotong dari transaksi setelah diskon. Ketentuan platform sebenarnya dapat berbeda.</p><button class="btn soft" onclick="applySuggested()">Pakai rekomendasi harga</button><div id="sStatus" style="margin-top:10px"></div></div></div></section>
+<section id="bep" class="section"><div class="panel"><h2>Hitung titik impas (BEP)</h2><div class="formgrid">
+<label>Biaya tetap per bulan (Rp)<input id="eFixed" class="field" type="number" min="0" step="1"></label><label>Target laba tambahan (Rp)<input id="eTarget" class="field" type="number" min="0" step="1"></label><label>Hari operasional / bulan<input id="eDays" class="field" type="number" min="1" max="31" step="1"></label>
+<label>Dasar hitung<select id="eBasis" class="field"><option value="mix">Campuran sesuai target terjual/hari</option><option value="single">Satu menu</option></select></label><label id="eSingleWrap" class="hidden">Pilih menu<select id="eSingle" class="field"></select></label>
+</div><div class="stack no-print" style="margin-top:12px"><button class="btn primary" onclick="updateBep()">Hitung ulang BEP</button><span class="small">Perubahan tersimpan otomatis saat nilai diubah.</span></div>
+<div class="grid g3" style="margin-top:15px"><div class="panel"><div class="small">BEP murni / bulan</div><div id="ePure" class="metric">—</div><div class="small">Porsi</div></div><div class="panel"><div class="small">Target porsi / bulan</div><div id="eQty" class="metric">—</div><div class="small">Termasuk target laba</div></div><div class="panel"><div class="small">Target porsi / hari</div><div id="eDay" class="metric">—</div><div class="small">Dibulatkan ke atas</div></div></div>
+<div class="panel" style="margin-top:12px"><div class="small">Estimasi omzet untuk target tersebut</div><div id="eOmzet" class="metric">Rp 0</div><div id="eInfo" class="small"></div></div></div></section>
+<section id="laporan" class="section"><div class="panel"><div class="row"><div><h2 id="reportTitle">Laporan usaha</h2><div id="reportMeta" class="small"></div></div><div class="stack no-print"><button class="btn soft" onclick="exportCSV()">Export CSV</button><button class="btn plain" onclick="window.print()">Cetak / Simpan PDF</button></div></div>
+<div class="grid g3"><div><div class="small">Total kontribusi sebelum biaya tetap</div><div id="lGross" class="metric">Rp 0</div></div><div><div class="small">Biaya tetap bulanan</div><div id="lFixed" class="metric">Rp 0</div></div><div><div class="small">Estimasi laba setelah biaya tetap</div><div id="lNet" class="metric">Rp 0</div></div></div>
+<div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Menu</th><th class="num">HPP</th><th class="num">Harga</th><th class="num">Profit / porsi</th><th class="num">Target / hari</th><th class="num">Profit / bulan</th></tr></thead><tbody id="lRows"></tbody></table></div>
+<p class="small">Proyeksi ini memakai harga normal sebelum diskon dan fee platform. Biaya tetap dikurangkan setelah total kontribusi. Hasil adalah simulasi, bukan jaminan laba.</p></div></section>
+<footer class="small" style="text-align:center;padding:18px">UntungRapi · Data tersimpan di perangkat ini</footer>
+</div><div id="toast" class="toast hidden" role="status"></div>
+<script>
+'use strict';
+const KEY='untungrapi_v3';let state=loadState(),activeRecipe=state.recipes[0]?.id||null;
+const $=id=>document.getElementById(id),num=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?n:d},rupiah=n=>'Rp '+Math.round(Number.isFinite(n)?n:0).toLocaleString('id-ID'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function seed(){return {bahan:[],recipes:[],bep:{fixedCost:0,targetProfit:0,days:26,basis:'mix',singleId:''},profile:{}}}
+function validState(x){return !!x&&Array.isArray(x.bahan)&&Array.isArray(x.recipes)&&x.bep&&typeof x.bep==='object'&&x.bahan.length<=2000&&x.recipes.length<=500&&x.bahan.every(b=>b&&typeof b.id==='string'&&typeof b.nama==='string'&&Number.isFinite(+b.harga)&&+b.harga>=0&&Number.isFinite(+b.isi)&&+b.isi>0&&['gr','ml','pcs'].includes(b.satuan))&&x.recipes.every(r=>r&&typeof r.id==='string'&&typeof r.nama==='string'&&Array.isArray(r.items)&&Number.isFinite(+r.porsi)&&+r.porsi>=1)}
+function loadState(){try{let x=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('untungrapi_premium_v2')||'null');if(validState(x)){x.profile=x.profile||{};x.bep={fixedCost:0,targetProfit:0,days:26,basis:'mix',singleId:'',...x.bep};return x}}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Penyimpanan gagal. Unduh backup dan periksa ruang browser.');return false}}
+function switchTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='home')renderHome();if(id==='profil')renderProfile();if(id==='bahan')renderBahan();if(id==='resep')renderRecipes();if(id==='harga')renderSim();if(id==='bep')renderBep();if(id==='laporan')renderReport()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function unitCost(b){return b&&num(b.isi)>0?num(b.harga)/num(b.isi):0}
+function metrics(r){let batch=0,p=Math.max(1,num(r.porsi,1));for(const it of r.items||[]){let b=state.bahan.find(x=>x.id===it.bahanId);if(b)batch+=unitCost(b)*Math.max(0,num(it.qty))}let bahan=batch/p,kem=Math.max(0,num(r.kemasan)),ops=Math.max(0,num(r.ops)),w=Math.min(50,Math.max(0,num(r.susut)))/100,susut=w?bahan/(1-w)-bahan:0,hpp=bahan+susut+kem+ops,price=Math.max(0,num(r.hargaJual)),disc=Math.min(100,Math.max(0,num(r.diskon)))/100,fee=Math.min(100,Math.max(0,num(r.feeOjol)))/100,afterDisc=price*(1-disc),payout=afterDisc*(1-fee),profit=price-hpp,profitDisc=afterDisc-hpp,profitNet=payout-hpp,margin=price?profit/price*100:0,marginNet=payout?profitNet/payout*100:0;return {batch,bahan,kem,ops,susut,hpp,price,afterDisc,payout,profit,profitDisc,profitNet,margin,marginNet,status:profitNet<=0?'RUGI':marginNet<25?'TIPIS':'AMAN'}}
+function renderHome(){let ms=state.recipes.map(metrics),q=state.recipes.reduce((a,r)=>a+Math.max(0,num(r.qtyPerDay)),0),margin=q?state.recipes.reduce((a,r)=>a+metrics(r).margin*Math.max(0,num(r.qtyPerDay)),0)/q:(ms.length?ms.reduce((a,m)=>a+m.margin,0)/ms.length:0),mix=weightedMix();$('kBahan').textContent=state.bahan.length;$('kMenu').textContent=state.recipes.length;$('kMargin').textContent=margin.toFixed(1)+'%';$('kBep').textContent=mix&&mix.profit>0?Math.ceil(num(state.bep.fixedCost)/mix.profit/Math.max(1,num(state.bep.days,26))):'—';$('homeProfile').textContent=state.profile.nama||'Profil usaha belum diisi';let bad=state.recipes.filter(r=>metrics(r).status!=='AMAN');$('alerts').innerHTML=bad.length?bad.map(r=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(r.nama)} · ${rupiah(metrics(r).profitNet)} setelah diskon/fee</span><span class="tag ${metrics(r).status==='RUGI'?'bad':'warn'}">${metrics(r).status}</span></div>`).join(''):'Belum ada menu bermasalah berdasarkan skenario diskon dan fee yang tersimpan.'}
+function renderProfile(){let p=state.profile||{};[['pNama','nama'],['pOwner','owner'],['pType','type'],['pContact','contact'],['pAddress','address'],['pNote','note']].forEach(([id,k])=>$(id).value=p[k]||'')}
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();state.profile={nama:$('pNama').value.trim(),owner:$('pOwner').value.trim(),type:$('pType').value.trim(),contact:$('pContact').value.trim(),address:$('pAddress').value.trim(),note:$('pNote').value.trim()};save();toast('Profil usaha disimpan')});
+function resetBahan(){$('bahanForm').reset();$('bId').value='';$('bahanTitle').textContent='Tambah bahan baku'}
+$('bahanForm').addEventListener('submit',e=>{e.preventDefault();let id=$('bId').value||'b'+Date.now(),o={id,nama:$('bNama').value.trim(),kategori:$('bKategori').value,harga:num($('bHarga').value),isi:num($('bIsi').value),satuan:$('bSatuan').value};if(!o.nama||o.harga<0||o.isi<=0)return toast('Periksa nama, harga, dan isi bahan.');let i=state.bahan.findIndex(x=>x.id===id);if(i>=0)state.bahan[i]=o;else state.bahan.push(o);save();resetBahan();renderBahan();toast('Bahan tersimpan')});
+function renderBahan(){let q=$('bSearch').value.toLowerCase();$('bRows').innerHTML=state.bahan.filter(b=>b.nama.toLowerCase().includes(q)).map(b=>`<tr><td>${esc(b.nama)}</td><td>${esc(b.kategori)}</td><td class="num">${rupiah(b.harga)}</td><td class="num">${num(b.isi)} ${b.satuan}</td><td class="num">${rupiah(unitCost(b))}/${b.satuan}</td><td class="actions"><button class="btn soft" onclick="editBahan('${esc(b.id)}')">Edit</button><button class="btn danger" onclick="removeBahan('${esc(b.id)}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada bahan.</td></tr>'}
+function editBahan(id){let b=state.bahan.find(x=>x.id===id);if(!b)return;$('bId').value=b.id;$('bNama').value=b.nama;$('bKategori').value=b.kategori;$('bHarga').value=b.harga;$('bIsi').value=b.isi;$('bSatuan').value=b.satuan;$('bahanTitle').textContent='Edit bahan baku';switchTab('bahan')}
+function removeBahan(id){if(!confirm('Hapus bahan ini? Bahan yang dipakai resep akan dilepas dari resep.'))return;state.bahan=state.bahan.filter(b=>b.id!==id);state.recipes.forEach(r=>r.items=r.items.filter(i=>i.bahanId!==id));save();renderBahan();toast('Bahan dihapus')}
+function newRecipe(){let id='r'+Date.now();state.recipes.push({id,nama:'Menu baru',porsi:1,kemasan:0,ops:0,susut:0,hargaJual:0,diskon:0,feeOjol:0,qtyPerDay:0,items:[]});activeRecipe=id;save();renderRecipes()}
+function selected(){return state.recipes.find(r=>r.id===activeRecipe)||state.recipes[0]}
+function renderRecipes(){let r=selected();if(!r){$('recipeList').innerHTML='<div class="empty">Belum ada menu. Tekan + Menu.</div>';['rNama','rPorsi','rSusut','rKemasan','rOps','rHarga','rDiskon','rFee','rQty'].forEach(id=>$(id).value='');$('rItems').innerHTML='';$('rHpp').textContent='Rp 0';return}activeRecipe=r.id;$('recipeList').innerHTML=state.recipes.map(x=>`<button class="recipe-choice ${x.id===r.id?'active':''}" onclick="activeRecipe='${esc(x.id)}';renderRecipes()"><b>${esc(x.nama)}</b><span class="small">HPP ${rupiah(metrics(x).hpp)}</span></button>`).join('');$('rNama').value=r.nama;$('rPorsi').value=r.porsi;$('rSusut').value=r.susut||0;$('rKemasan').value=r.kemasan||0;$('rOps').value=r.ops||0;$('rHarga').value=r.hargaJual||0;$('rDiskon').value=r.diskon||0;$('rFee').value=r.feeOjol||0;$('rQty').value=r.qtyPerDay||0;$('rBahan').innerHTML=state.bahan.map(b=>`<option value="${esc(b.id)}">${esc(b.nama)} (${b.satuan})</option>`).join('');$('rItems').innerHTML=r.items.map((it,i)=>{let b=state.bahan.find(x=>x.id===it.bahanId);return b?`<tr><td>${esc(b.nama)}</td><td class="num">${num(it.qty)} ${b.satuan}</td><td class="num">${rupiah(unitCost(b)*num(it.qty))}</td><td><button class="btn danger" onclick="removeIngredient(${i})">Hapus</button></td></tr>`:''}).join('')||'<tr><td colspan="4" class="empty">Belum ada bahan dalam resep.</td></tr>';let m=metrics(r);$('rHpp').textContent=rupiah(m.hpp);$('rBreakdown').textContent=`Bahan / porsi ${rupiah(m.bahan)} · Susut ${rupiah(m.susut)} · Kemasan ${rupiah(m.kem)} · Operasional ${rupiah(m.ops)}`}
+function syncRecipeFields(r){r.nama=$('rNama').value.trim()||'Menu tanpa nama';r.porsi=Math.max(1,Math.floor(num($('rPorsi').value,1)));r.susut=Math.min(50,Math.max(0,num($('rSusut').value)));r.kemasan=Math.max(0,num($('rKemasan').value));r.ops=Math.max(0,num($('rOps').value));r.hargaJual=Math.max(0,num($('rHarga').value));r.diskon=Math.min(100,Math.max(0,num($('rDiskon').value)));r.feeOjol=Math.min(100,Math.max(0,num($('rFee').value)));r.qtyPerDay=Math.max(0,num($('rQty').value))}
+function addIngredient(){let r=selected(),id=$('rBahan').value,qty=num($('rTakaran').value);if(!r||!id||qty<=0)return toast('Pilih bahan dan isi takaran lebih dari nol.');syncRecipeFields(r);let it=r.items.find(x=>x.bahanId===id);if(it)it.qty+=qty;else r.items.push({bahanId:id,qty});$('rTakaran').value='';save();renderRecipes()}
+function removeIngredient(i){let r=selected();if(!r)return;syncRecipeFields(r);r.items.splice(i,1);save();renderRecipes()}
+function saveRecipe(){let r=selected();if(!r)return;syncRecipeFields(r);save();renderRecipes();toast('Resep dan HPP disimpan')}
+function deleteRecipe(){let r=selected();if(!r)return;if(!confirm('Hapus menu '+r.nama+'?'))return;state.recipes=state.recipes.filter(x=>x.id!==r.id);activeRecipe=state.recipes[0]?.id||null;save();renderRecipes()}
+function renderSim(){let prev=$('sMenu').value;$('sMenu').innerHTML=state.recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.nama)}</option>`).join('');if(state.recipes.some(r=>r.id===prev))$('sMenu').value=prev;let r=state.recipes.find(x=>x.id===$('sMenu').value)||state.recipes[0];if(!r){$('sStatus').textContent='Tambahkan menu terlebih dahulu.';return}$('sHarga').value=r.hargaJual;$('sDiskon').value=r.diskon||0;$('sFee').value=r.feeOjol||0;renderSimOutput()}
+function simChanged(){let r=state.recipes.find(x=>x.id===$('sMenu').value);if(!r)return;r.hargaJual=Math.max(0,num($('sHarga').value));r.diskon=Math.min(100,Math.max(0,num($('sDiskon').value)));r.feeOjol=Math.min(100,Math.max(0,num($('sFee').value)));save();renderSimOutput()}
+function renderSimOutput(){let r=state.recipes.find(x=>x.id===$('sMenu').value);if(!r)return;let m=metrics(r),t=Math.min(90,Math.max(1,num($('sTarget').value,30)))/100,f=(1-num(r.diskon)/100)*(1-num(r.feeOjol)/100),suggest=f>0?m.hpp/(f*(1-t)):0;$('sNormal').textContent=rupiah(m.price);$('sP1').textContent=`Profit ${rupiah(m.profit)} · Margin ${m.margin.toFixed(1)}%`;$('sDisc').textContent=rupiah(m.afterDisc);$('sP2').textContent=`Profit ${rupiah(m.profitDisc)}`;$('sNet').textContent=rupiah(m.payout);$('sP3').textContent=`Profit ${rupiah(m.profitNet)} · Margin ${m.marginNet.toFixed(1)}%`;$('sSuggest').textContent=suggest>0?rupiah(Math.ceil(suggest/500)*500):'Tidak dapat dihitung';$('sStatus').innerHTML=m.status==='RUGI'?'<span class="tag bad">RUGI</span> Profit setelah diskon dan fee nol atau negatif.':m.status==='TIPIS'?'<span class="tag warn">MARGIN TIPIS</span> Margin setelah fee di bawah 25%.':'<span class="tag">AMAN</span> Margin setelah fee minimal 25%.'}
+function applySuggested(){let r=state.recipes.find(x=>x.id===$('sMenu').value);if(!r)return;let t=Math.min(90,Math.max(1,num($('sTarget').value,30)))/100,f=(1-r.diskon/100)*(1-r.feeOjol/100);if(f<=0)return toast('Diskon atau fee membuat harga tidak bisa dihitung.');r.hargaJual=Math.ceil(metrics(r).hpp/(f*(1-t))/500)*500;save();renderSim();toast('Harga rekomendasi diterapkan')}
+function weightedMix(){let total=0,profit=0,price=0;for(let r of state.recipes){let q=Math.max(0,num(r.qtyPerDay)),m=metrics(r);total+=q;profit+=q*m.profit;price+=q*m.price}return total?{profit:profit/total,price:price/total,total}:null}
+function renderBep(){let b=state.bep;$('eFixed').value=b.fixedCost??0;$('eTarget').value=b.targetProfit??0;$('eDays').value=b.days??26;$('eBasis').value=b.basis||'mix';let prev=b.singleId||$('eSingle').value;$('eSingle').innerHTML=state.recipes.map(r=>`<option value="${esc(r.id)}">${esc(r.nama)}</option>`).join('');if(state.recipes.some(r=>r.id===prev))$('eSingle').value=prev;$('eSingleWrap').classList.toggle('hidden',$('eBasis').value!=='single');updateBep()}
+function updateBep(){let fixed=Math.max(0,num($('eFixed').value)),target=Math.max(0,num($('eTarget').value)),days=Math.min(31,Math.max(1,Math.floor(num($('eDays').value,26)))),basis=$('eBasis').value,singleId=$('eSingle').value;state.bep={fixedCost:fixed,targetProfit:target,days,basis,singleId};save();$('eSingleWrap').classList.toggle('hidden',basis!=='single');let mix;if(basis==='single'){let r=state.recipes.find(x=>x.id===singleId)||state.recipes[0];if(r){let m=metrics(r);mix={profit:m.profit,price:m.price,total:1}}}else mix=weightedMix();if(!mix||mix.profit<=0){$('ePure').textContent='—';$('eQty').textContent='—';$('eDay').textContent='—';$('eOmzet').textContent='—';$('eInfo').textContent='Tambahkan menu dengan profit positif. Untuk BEP campuran, isi target terjual per hari pada resep.';renderHome();return}let pure=Math.ceil(fixed/mix.profit),qty=Math.ceil((fixed+target)/mix.profit);$('ePure').textContent=pure.toLocaleString('id-ID');$('eQty').textContent=qty.toLocaleString('id-ID');$('eDay').textContent=Math.ceil(qty/days).toLocaleString('id-ID');$('eOmzet').textContent=rupiah(qty*mix.price);$('eInfo').textContent=basis==='single'?'BEP berdasarkan profit satu menu, sebelum diskon dan fee.':'BEP memakai komposisi target penjualan harian dari semua menu, sebelum diskon dan fee.';renderHome()}
+['eFixed','eTarget','eDays'].forEach(id=>$(id).addEventListener('input',updateBep));$('eBasis').addEventListener('change',updateBep);$('eSingle').addEventListener('change',updateBep);
+function renderReport(){let days=Math.min(31,Math.max(1,num(state.bep.days,26))),total=0;$('lRows').innerHTML=state.recipes.map(r=>{let m=metrics(r),q=Math.max(0,num(r.qtyPerDay)),p=m.profit*q*days;total+=p;return `<tr><td>${esc(r.nama)}</td><td class="num">${rupiah(m.hpp)}</td><td class="num">${rupiah(m.price)}</td><td class="num">${rupiah(m.profit)}</td><td class="num">${q}</td><td class="num">${rupiah(p)}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Belum ada menu.</td></tr>';$('lGross').textContent=rupiah(total);$('lFixed').textContent=rupiah(state.bep.fixedCost);$('lNet').textContent=rupiah(total-num(state.bep.fixedCost));$('reportTitle').textContent=state.profile.nama?`Laporan — ${state.profile.nama}`:'Laporan usaha';$('reportMeta').textContent=[state.profile.owner,state.profile.type,state.profile.address].filter(Boolean).join(' · ')}
+function exportCSV(){
+ const days=Math.min(31,Math.max(1,num(state.bep.days,26)));
+ const total=state.recipes.reduce((sum,r)=>sum+metrics(r).profit*Math.max(0,num(r.qtyPerDay))*days,0);
+ const fixed=Math.max(0,num(state.bep.fixedCost));
+ const rows=[
+  ['LAPORAN UNTUNGRAPI',''],
+  ['Nama usaha',state.profile.nama||''],
+  ['Pemilik',state.profile.owner||''],
+  ['Jenis usaha',state.profile.type||''],
+  ['Periode proyeksi (hari)',days],
+  [],
+  ['Menu','HPP per porsi (Rp)','Harga jual normal (Rp)','Kontribusi per porsi (Rp)','Target porsi per hari','Kontribusi per bulan (Rp)']
+ ];
+ state.recipes.forEach(r=>{const m=metrics(r);const q=Math.max(0,num(r.qtyPerDay));rows.push([r.nama,Math.round(m.hpp),Math.round(m.price),Math.round(m.profit),q,Math.round(m.profit*q*days)])});
+ rows.push([],['Total kontribusi sebelum biaya tetap','','','','',Math.round(total)],['Biaya tetap bulanan','','','','',Math.round(fixed)],['Estimasi laba setelah biaya tetap','','','','',Math.round(total-fixed)],[],['Catatan','Proyeksi menggunakan harga jual normal sebelum diskon dan biaya platform. Bukan laba aktual.']);
+ // Semicolon delimiter for Indonesian spreadsheet locales; no BOM so it cannot leak into the first cell.
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ downloadFile(csv,'UntungRapi-Laporan.csv','text/csv;charset=utf-8');toast('Laporan CSV diunduh');
+}
+function backup(){downloadFile(JSON.stringify(state,null,2),'UntungRapi-Backup.json','application/json');toast('Backup data diunduh')}
+function downloadFile(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+function restoreData(e){let f=e.target.files?.[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!validState(x))throw Error();x.profile=x.profile||{};x.bep={fixedCost:0,targetProfit:0,days:26,basis:'mix',singleId:'',...x.bep};state=x;activeRecipe=state.recipes[0]?.id||null;save();switchTab('home');toast('Data berhasil dipulihkan')}catch(err){toast('File backup tidak valid atau tidak cocok.')}};reader.readAsText(f);e.target.value=''}
+renderHome();
+</script>
+</body></html>
